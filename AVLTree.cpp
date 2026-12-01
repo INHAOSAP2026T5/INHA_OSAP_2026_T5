@@ -330,6 +330,14 @@ std::pair<int, int> AVLTree::Maximum(int key) const {
 // key의 깊이와 오름차순 순위(자신보다 작은 키의 개수 + 1)를 반환한다.
 // key가 존재하지 않으면 {-1, -1}을 반환한다.
 
+bool AVLTree::Empty() const {
+    return node_count == 0;
+}
+
+// 저장된 노드의 개수를 반환한다.
+int AVLTree::Size() const {
+    return node_count;
+}
 // 주의:
 // - 과제 명세에서 외부 노드(nullptr)의 높이는 0이다.
 // - 루트의 깊이는 0이다.
