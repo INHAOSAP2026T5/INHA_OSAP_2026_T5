@@ -305,7 +305,30 @@ std::pair<int, int> AVLTree::Rank(int key) const {
 
 // key를 삭제하고, 삭제 전 해당 노드의 깊이를 반환한다.
 // key가 존재하지 않으면 -1을 반환한다.
+std::pair<int, int> AVLTree::Minimum(int key) const {
+    AVLNode* subtree_root = FindNode(key);
+    if (subtree_root == nullptr) {
+        return std::make_pair(-1, -1);
+    }
 
+    AVLNode* minimum_node = FindMinimumNode(subtree_root);
+    return std::make_pair(minimum_node->key, GetDepth(minimum_node));
+}
+
+// key를 루트로 하는 서브트리에서 최댓값과 해당 노드의 깊이를 반환한다.
+// key가 존재하지 않으면 {-1, -1}을 반환한다.
+std::pair<int, int> AVLTree::Maximum(int key) const {
+    AVLNode* subtree_root = FindNode(key);
+    if (subtree_root == nullptr) {
+        return std::make_pair(-1, -1);
+    }
+
+    AVLNode* maximum_node = FindMaximumNode(subtree_root);
+    return std::make_pair(maximum_node->key, GetDepth(maximum_node));
+}
+
+// key의 깊이와 오름차순 순위(자신보다 작은 키의 개수 + 1)를 반환한다.
+// key가 존재하지 않으면 {-1, -1}을 반환한다.
 
 // 주의:
 // - 과제 명세에서 외부 노드(nullptr)의 높이는 0이다.
