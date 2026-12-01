@@ -273,6 +273,40 @@ void AVLTree::Rebalance(AVLNode* node) {
     node = next_parent;
   }
 }
+int AVLTree::Find(int key) const {
+    AVLNode* target = FindNode(key);
+
+    if (target == nullptr) {
+        return -1;
+    }
+
+    return GetDepth(target);
+}
+
+std::pair<int, int> AVLTree::Rank(int key) const {
+    AVLNode* target = FindNode(key);
+    if (target == nullptr) {
+        return std::make_pair(-1, -1);
+    }
+
+    int rank = GetSubtreeSize(target->left) + 1;
+    const AVLNode* current = target;
+
+    while (current->parent != nullptr) {
+        const AVLNode* parent = current->parent;
+        if (current == parent->right) {
+            rank += GetSubtreeSize(parent->left) + 1;
+        }
+        current = parent;
+    }
+
+    return std::make_pair(GetDepth(target), rank);
+}
+
+// key를 삭제하고, 삭제 전 해당 노드의 깊이를 반환한다.
+// key가 존재하지 않으면 -1을 반환한다.
+
+
 // 주의:
 // - 과제 명세에서 외부 노드(nullptr)의 높이는 0이다.
 // - 루트의 깊이는 0이다.
