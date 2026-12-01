@@ -1,6 +1,6 @@
 /*
  * MIT License
- * Copyright (c) 2026 [INHA_OSAP_2026_T5]
+ * Copyright (c) 2026 INHAOSAP2026T5
  * 
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal

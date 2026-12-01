@@ -350,6 +350,88 @@ AVLTree::~AVLTree() {
     node_count = 0;
 }
 
+// key를 삭제하고, 삭제 전 해당 노드의 깊이를 반환한다.
+// key가 존재하지 않으면 -1을 반환한다.
+int AVLTree::Erase(int key) {
+    AVLNode* target = FindNode(key);
+    if (target == nullptr) {
+        return -1;
+    }
+
+    const int erased_depth = GetDepth(target);
+    AVLNode* rebalance_start = nullptr;
+
+    // 자식이 0개 또는 1개인 경우
+    if (target->left == nullptr || target->right == nullptr) {
+        AVLNode* child = (target->left != nullptr) ? target->left : target->right;
+        AVLNode* parent = target->parent;
+
+        if (parent == nullptr) {
+            root = child;
+        } else if (parent->left == target) {
+            parent->left = child;
+        } else {
+            parent->right = child;
+        }
+
+        if (child != nullptr) {
+            child->parent = parent;
+        }
+
+        rebalance_start = parent;
+        delete target;
+    }
+    // 자식이 2개인 경우: 오른쪽 서브트리의 중위 후속자를 사용한다.
+    else {
+        AVLNode* successor = FindMinimumNode(target->right);
+
+        if (successor->parent != target) {
+            AVLNode* successor_parent = successor->parent;
+
+            // 후속자를 기존 위치에서 분리한다.
+            successor_parent->left = successor->right;
+            if (successor->right != nullptr) {
+                successor->right->parent = successor_parent;
+            }
+
+            // 후속자가 삭제 대상의 오른쪽 서브트리를 이어받는다.
+            successor->right = target->right;
+            successor->right->parent = successor;
+            rebalance_start = successor_parent;
+        } else {
+            // 후속자가 삭제 대상의 바로 오른쪽 자식인 경우
+            rebalance_start = successor;
+        }
+
+        // 삭제 대상의 부모와 후속자를 연결한다.
+        successor->parent = target->parent;
+        if (target->parent == nullptr) {
+            root = successor;
+        } else if (target->parent->left == target) {
+            target->parent->left = successor;
+        } else {
+            target->parent->right = successor;
+        }
+
+        successor->left = target->left;
+        successor->left->parent = successor;
+
+        delete target;
+        UpdateNode(successor);
+    }
+
+    --node_count;
+
+    if (rebalance_start != nullptr) {
+        Rebalance(rebalance_start);
+    } else if (root != nullptr) {
+        // 루트 노드만 삭제했거나 루트의 자식으로 교체된 경우
+        UpdateNode(root);
+    }
+
+    return erased_depth;
+}
+
 // 트리가 비어 있으면 true를 반환한다.
 // 주의:
 // - 과제 명세에서 외부 노드(nullptr)의 높이는 0이다.
