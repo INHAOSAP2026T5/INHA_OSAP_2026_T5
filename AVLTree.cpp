@@ -1,7 +1,6 @@
 /*
  * MIT License
- *
- * Copyright (c) 2026 [Team Name / Author Name]
+ * Copyright (c) 2026 INHAOSAP2026T5
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -16,11 +15,12 @@
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
- *
  * SPDX-License-Identifier: MIT
- *
- * Author: [BAEKHAHYUN]
- * Date: 2026-11-09
+ * Authors:
+ * - 이윤석
+ * - 김민하
+ * - 백하현
+ * Date: 2026-11-12
  */
 #include "AVLTree.h"
 
@@ -338,6 +338,19 @@ bool AVLTree::Empty() const {
 int AVLTree::Size() const {
     return node_count;
 }
+
+// 트리를 빈 상태로 초기화한다.
+AVLTree::AVLTree() : root(nullptr), node_count(0) {
+}
+
+// 모든 노드를 후위 순회로 해제한다.
+AVLTree::~AVLTree() {
+    DestroyTree(root);
+    root = nullptr;
+    node_count = 0;
+}
+
+// 트리가 비어 있으면 true를 반환한다.
 // 주의:
 // - 과제 명세에서 외부 노드(nullptr)의 높이는 0이다.
 // - 루트의 깊이는 0이다.
