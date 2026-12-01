@@ -29,42 +29,63 @@
 #include <utility>
 
 int main() {
-    AVLTree tree;
-    std::string command;
-    int key;
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(nullptr);
 
-    // EOF가 입력될 때까지 명령어를 읽고 해당 기능을 실행한다.
-    while (std::cin >> command) {
-        if (command == "Find") {
-            std::cin >> key;
-            std::cout << tree.Find(key) << '\\n';
-        } else if (command == "Insert") {
-            std::cin >> key;
-            std::cout << tree.Insert(key) << '\\n';
-        } else if (command == "Empty") {
-            std::cout << (tree.Empty() ? 1 : 0) << '\\n';
-        } else if (command == "Size") {
-            std::cout << tree.Size() << '\\n';
-        } else if (command == "Minimum") {
-            std::cin >> key;
-            std::pair<int, int> result = tree.Minimum(key);
-            std::cout << result.first << ' ' << result.second << '\\n';
-        } else if (command == "Maximum") {
-            std::cin >> key;
-            std::pair<int, int> result = tree.Maximum(key);
-            std::cout << result.first << ' ' << result.second << '\\n';
-        } else if (command == "Rank") {
-            std::cin >> key;
-            std::pair<int, int> result = tree.Rank(key);
+    int T;
+    std::cin >> T;
 
-            if (result.first == -1) {
-                std::cout << -1 << '\\n';
-            } else {
-                std::cout << result.first << ' ' << result.second << '\\n';
+    while (T--) {
+        AVLTree tree;
+
+        int Q;
+        std::cin >> Q;
+
+        for (int i = 0; i < Q; ++i) {
+            std::string command;
+            int key;
+
+            std::cin >> command;
+
+            if (command == "Find") {
+                std::cin >> key;
+                std::cout << tree.Find(key) << '\n';
             }
-        } else if (command == "Erase") {
-            std::cin >> key;
-            std::cout << tree.Erase(key) << '\\n';
+            else if (command == "Insert") {
+                std::cin >> key;
+                std::cout << tree.Insert(key) << '\n';
+            }
+            else if (command == "Empty") {
+                std::cout << (tree.Empty() ? 1 : 0) << '\n';
+            }
+            else if (command == "Size") {
+                std::cout << tree.Size() << '\n';
+            }
+            else if (command == "Minimum") {
+                std::cin >> key;
+                auto result = tree.Minimum(key);
+                std::cout << result.first << ' ' << result.second << '\n';
+            }
+            else if (command == "Maximum") {
+                std::cin >> key;
+                auto result = tree.Maximum(key);
+                std::cout << result.first << ' ' << result.second << '\n';
+            }
+            else if (command == "Rank") {
+                std::cin >> key;
+                auto result = tree.Rank(key);
+
+                if (result.first == -1) {
+                    std::cout << -1 << '\n';
+                }
+                else {
+                    std::cout << result.first << ' ' << result.second << '\n';
+                }
+            }
+            else if (command == "Erase") {
+                std::cin >> key;
+                std::cout << tree.Erase(key) << '\n';
+            }
         }
     }
 
