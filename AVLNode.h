@@ -1,8 +1,7 @@
 /*
  * MIT License
- *
- * Copyright (c) 2026 [Team Name / Author Name]
- *
+ * Copyright (c) 2026 [INHA_OSAP_2026_T5]
+ * 
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
@@ -16,10 +15,11 @@
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
- *
  * SPDX-License-Identifier: MIT
- *
- * Author: [Author Name]
+ * Authors:
+ * - 이윤석
+ * - 김민하
+ * - 백하현
  * Date: 2026-11-12
  */
 #ifndef AVL_NODE_H
